@@ -1,5 +1,7 @@
 # KoboAnki
 
+**English** · [简体中文](README.zh-CN.md)
+
 **Anki on your Kobo e-reader.** Review your AnkiWeb flashcards in KOReader and sync straight to AnkiWeb
 over Wi-Fi: no computer, no phone, no add-ons needed once it's installed.
 
@@ -67,6 +69,12 @@ the NickelMenu entry, removes the hidden `._*` files macOS leaves on the Kobo, a
 | Sync | automatic when you open the deck list and after a session, or **Sync** in the deck list |
 | Settings | ☰ → Anki → **Settings**: text size, page buttons, refresh, study timer and Pomodoro, sleep screen, sync, Wi-Fi |
 
+## Interface language
+
+Open **Anki → Settings → Language** to follow KOReader or choose a language for the plugin alone.
+Reopen the menu after switching. Card text and deck names stay unchanged.
+See [Adding a language](koplugin/TRANSLATING.md) to contribute a translation.
+
 ## Good to know
 
 * **Sync is two-way**, as in any Anki app. If AnkiWeb ever asks for a one-way ("full") sync, the Kobo only
@@ -109,7 +117,8 @@ Tests run locally against Anki's own sync server, never AnkiWeb: `devtools/e2e.s
 
 ## Licence
 
-The code in this repository is under the MIT licence (`LICENSE`). The Kobo binary in the releases also
+Simplified Chinese translation credits and BSD terms are in [ANKI-TRANSLATIONS.txt](koplugin/kanki.koplugin/ANKI-TRANSLATIONS.txt).
+The plugin code is under the MIT licence (`LICENSE`). The Kobo binary in the releases also
 contains Anki's core (© Ankitects Pty Ltd and contributors), which is licensed under the
 **GNU AGPL v3** (`LICENSE-AGPL-3.0.txt`); the binary as a whole is therefore distributed under the AGPL v3.
 Its complete source is this repository plus Anki 26.09.3 with `patches/anki-26.09.3-kanki.patch`
