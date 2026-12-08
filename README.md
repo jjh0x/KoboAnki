@@ -1,29 +1,8 @@
-# KoboAnki 简体中文版
-
-基于 [aangelo861/KoboAnki v0.1.0](https://github.com/aangelo861/KoboAnki/tree/v0.1.0) 的非官方语言分支。保留原版 ARM 后端、复习排程和 AnkiWeb 同步流程。简体中文覆盖牌组、复习、登录、同步、旗标、番茄钟、统计、休眠屏幕和设置。卡片内容、牌组名和服务器返回的原始诊断信息保持原样。
-
-**[下载简体中文测试版 v0.1.0-zh.1](https://github.com/jjh0x/KoboAnki/releases/tag/v0.1.0-zh.1)**。请下载发布页中的 `KoboAnki-v0.1.0-zh.1.zip`。GitHub 自动生成的源码包不含可执行程序。
-
-## 安装与语言切换
-
-1. 先完成同步，关闭 KOReader，再用 USB 连接 Kobo。如果已安装原版，先将整个 `.adds/koreader/plugins/kanki.koplugin` 备份到电脑。
-2. 解压安装包，把 `kanki.koplugin` 目录放在 `.adds/koreader/plugins/` 中，替换同名旧目录。保留 `.adds/kanki/` 和 `.adds/koreader/settings/kanki.lua`。已有 NickelMenu 入口的用户无需修改它。
-3. 安全弹出设备并重新打开 KOReader。选择 **☰ → Anki → 设置 → 语言 / English**。英文界面下选择 **Anki → Settings → Language / 简体中文**。从 NickelMenu 直接进入牌组列表时，可点左上角菜单再打开设置。
-4. 可选 **跟随 KOReader**（默认）、**简体中文** 或 **English**。选择后菜单关闭，重新打开即可看到新语言。语言选择只影响此插件。KOReader 自带控件仍跟随系统界面语言。
-
-如需回退，关闭 KOReader 后将插件目录替换为备份的原版。请勿上传 `.adds/kanki/`，其中含有个人集合和登录凭据。
-
-## 翻译与测试
-
-- [简体中文词表](koplugin/kanki.koplugin/kanki/zh_CN.lua) 中带 Fluent 编号的条目直接复用 Anki 译文。例如四档评分为「重来、困难、良好、简单」。其余内容按 Kobo 操作场景补译。译文来源及 BSD 3-Clause 声明见 [ANKI-TRANSLATIONS.txt](koplugin/kanki.koplugin/ANKI-TRANSLATIONS.txt)。
-- 执行 `python3 koplugin/devtools/check_i18n.py` 检查静态文案和占位符。可追加两个官方仓库的 `core/zh-CN` 和 `desktop/zh-CN` 路径以核对引用。
-- 按 [测试说明](koplugin/devtools/README.md) 配置 LuaJIT 依赖，在该目录运行 `luajit test_i18n.lua`。该测试包含语言切换、后端评分、复习间隔和中英文回退。另用模拟服务测试首次同步和完整下载。模拟测试无法验证所有真机上的字体、换行和屏幕刷新。
-- 此测试包沿用原版 v0.1.0 的 `bin/kanki`。该程序的源码、Anki 版本、构建脚本和补丁沿用上游，见文末许可说明。
-
----
-
 # KoboAnki
 
+**English** · [简体中文](README.zh-CN.md)
+
+This fork adds Simplified Chinese to [KoboAnki](https://github.com/aangelo861/KoboAnki).
 
 **Anki on your Kobo e-reader.** Review your AnkiWeb flashcards in KOReader and sync straight to AnkiWeb
 over Wi-Fi: no computer, no phone, no add-ons needed once it's installed.
@@ -50,7 +29,7 @@ as on desktop Anki and AnkiDroid.
 
 ## Install (about 5 minutes)
 
-1. **Download** `KoboAnki-…zip` from the [latest release](https://github.com/jjh0x/KoboAnki/releases/tag/v0.1.0-zh.1)
+1. **Download** `KoboAnki-…zip` from the [bilingual test release](https://github.com/jjh0x/KoboAnki/releases/tag/v0.1.0-zh.1)
    and unzip it. You get a folder with `kanki.koplugin`, `NickelMenu/kanki` and `install-macos.sh`.
 2. **Connect the Kobo** to your computer with USB and tap **Connect** on the Kobo. It appears as a drive
    called `KOBOeReader`.
@@ -63,7 +42,7 @@ as on desktop Anki and AnkiDroid.
 **On a Mac you can do steps 3–5 with one command** instead (Terminal, with the Kobo connected):
 
 ```sh
-bash ~/Downloads/KoboAnki-v0.1.0/install-macos.sh
+bash ~/Downloads/KoboAnki-v0.1.0-zh.1/install-macos.sh
 ```
 
 (adjust the path to where you unzipped it). It checks that KOReader is on the Kobo, copies the plugin and
@@ -91,6 +70,11 @@ the NickelMenu entry, removes the hidden `._*` files macOS leaves on the Kobo, a
 | Stats | ☰ → Anki → **Today's stats** (the same screen can be your sleep screen: Anki → Settings) |
 | Sync | automatic when you open the deck list and after a session, or **Sync** in the deck list |
 | Settings | ☰ → Anki → **Settings**: text size, page buttons, refresh, study timer and Pomodoro, sleep screen, sync, Wi-Fi |
+
+## Interface language
+
+Open **Anki → Settings → Language** to follow KOReader or choose a language for the plugin alone.
+Reopen the menu after switching. Card text and deck names stay unchanged.
 
 ## Good to know
 
@@ -134,7 +118,8 @@ Tests run locally against Anki's own sync server, never AnkiWeb: `devtools/e2e.s
 
 ## Licence
 
-The Simplified Chinese translations credited in `ANKI-TRANSLATIONS.txt` are BSD-3-Clause. The plugin code is under the MIT licence (`LICENSE`). The Kobo binary in the releases also
+Simplified Chinese translation credits and BSD terms are in [ANKI-TRANSLATIONS.txt](koplugin/kanki.koplugin/ANKI-TRANSLATIONS.txt).
+The plugin code is under the MIT licence (`LICENSE`). The Kobo binary in the releases also
 contains Anki's core (© Ankitects Pty Ltd and contributors), which is licensed under the
 **GNU AGPL v3** (`LICENSE-AGPL-3.0.txt`); the binary as a whole is therefore distributed under the AGPL v3.
 Its complete source is this repository plus Anki 26.09.3 with `patches/anki-26.09.3-kanki.patch`
