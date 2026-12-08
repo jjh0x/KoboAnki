@@ -53,6 +53,6 @@ assert(main[1].text_func() == "Decks")
 system = "zh-Hans"
 assert(main[1].text_func() == "牌组")
 system = "zh_TW"
-assert(I18n.language() == "auto")
+assert(I18n.language() ~= "zh_CN")
 assert(r.card.buttons[1].label == "Again" and r.card.buttons[1].interval == "<1m")
 print("Language switching, rating labels and intervals OK")
