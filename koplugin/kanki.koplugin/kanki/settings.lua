@@ -12,6 +12,7 @@ local LuaSettings = require("luasettings")
 
 local Settings = {
     DEFAULTS = {
+        language = "auto", -- follow KOReader, or override with zh_CN / en
         -- Card text size, in KOReader "font size" units (Screen:scaleBySize() is applied).
         font_size = 22,
         -- false: PgFwd = Good, PgBack = Again.  true: PgFwd = Again, PgBack = Good.

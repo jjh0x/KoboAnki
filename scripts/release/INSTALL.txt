@@ -1,8 +1,12 @@
+简体中文测试版。安装前请先备份原插件。语言切换路径为 Anki → 设置 → 语言 / English。
+Language switch: Anki → Settings → Language / 简体中文.
+Translation credits: kanki.koplugin/ANKI-TRANSLATIONS.txt
+
 KoboAnki - Anki for your Kobo (KOReader plugin)
 ===============================================
 
 You need: a Kobo with KOReader installed, an AnkiWeb account, Wi-Fi.
-Full guide: https://github.com/aangelo861/KoboAnki#install-about-5-minutes
+Full guide: https://github.com/jjh0x/KoboAnki#readme
 
 1. Connect the Kobo with USB and tap "Connect" on the Kobo (it shows up as KOBOeReader).
 2. Copy the folder "kanki.koplugin" into  KOBOeReader/.adds/koreader/plugins/

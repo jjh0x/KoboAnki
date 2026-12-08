@@ -42,7 +42,7 @@ local TextWidget = require("ui/widget/textwidget")
 local UIManager = require("ui/uimanager")
 local WidgetContainer = require("ui/widget/container/widgetcontainer")
 local logger = require("logger")
-local _ = require("gettext")
+local _ = require("kanki/i18n").translate
 local T = require("ffi/util").template
 local Screen = Device.screen
 
@@ -248,7 +248,12 @@ local function clockText(t)
     return os.date("%H:%M", t)
 end
 
+local weekdays = { "周日", "周一", "周二", "周三", "周四", "周五", "周六" }
 local function dateText(t)
+    if require("kanki/i18n").language() == "zh_CN" then
+        local d = os.date("*t", t)
+        return T(_("%1 %2 %3"), weekdays[d.wday], d.day, d.month .. "月")
+    end
     local datetime = loadDatetime()
     local wday, month = os.date("%a", t), os.date("%B", t)
     local day = tostring(tonumber(os.date("%d", t)))
@@ -269,6 +274,9 @@ local function whenText(t, now)
         return clockText(t)
     elseif now - t < 6 * 86400 then
         local datetime = loadDatetime()
+        if require("kanki/i18n").language() == "zh_CN" then
+            return weekdays[os.date("*t", t).wday] .. " " .. clockText(t)
+        end
         local wday = os.date("%a", t)
         wday = datetime and (datetime.shortDayOfWeekTranslation or {})[wday] or wday
         return wday .. " " .. clockText(t)

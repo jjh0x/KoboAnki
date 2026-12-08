@@ -15,7 +15,7 @@ local Settings = require("kanki/settings")
 local UI = require("kanki/uihelpers")
 local UIManager = require("ui/uimanager")
 local util = require("util")
-local _ = require("gettext")
+local _ = require("kanki/i18n").translate
 
 local Login = {
     dialog = nil,

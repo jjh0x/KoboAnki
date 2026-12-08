@@ -32,7 +32,7 @@ local lfs = require("libs/libkoreader-lfs")
 local logger = require("logger")
 local socket = require("socket")
 local util = require("util")
-local _ = require("gettext")
+local _ = require("kanki/i18n").translate
 local T = require("ffi/util").template
 
 local Server = {

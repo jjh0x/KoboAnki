@@ -19,7 +19,7 @@ Request bodies are never logged (POST /login carries the AnkiWeb password).
 
 local JSON = require("kanki/json")
 local logger = require("logger")
-local _ = require("gettext")
+local _ = require("kanki/i18n").translate
 
 local http = require("socket.http")
 local ltn12 = require("ltn12")
@@ -100,7 +100,7 @@ function Client:request(method, path, body, opts)
     if body ~= nil then
         local ok, encoded = pcall(JSON.encode, body)
         if not ok then
-            return nil, newError("bad_request", "Could not encode request: " .. tostring(encoded))
+            return nil, newError("bad_request", _("Could not encode request:") .. " " .. tostring(encoded))
         end
         payload = encoded
     elseif method == "POST" then

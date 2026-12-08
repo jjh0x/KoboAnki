@@ -12,7 +12,7 @@ local CardImages = require("kanki/cardimages")
 local Device = require("device")
 local ImageViewer = require("ui/widget/imageviewer")
 local logger = require("logger")
-local _ = require("gettext")
+local _ = require("kanki/i18n").translate
 local T = require("ffi/util").template
 
 local function titleFor(n, total)

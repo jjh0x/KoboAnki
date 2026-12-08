@@ -40,7 +40,7 @@ local UIManager = require("ui/uimanager")
 local VerticalGroup = require("ui/widget/verticalgroup")
 local VerticalSpan = require("ui/widget/verticalspan")
 local time = require("ui/time")
-local _ = require("gettext")
+local _ = require("kanki/i18n").translate
 local Screen = Device.screen
 
 local BreakScreen = InputContainer:extend{

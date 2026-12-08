@@ -22,7 +22,7 @@ local UIManager = require("ui/uimanager")
 local WidgetContainer = require("ui/widget/container/widgetcontainer")
 local logger = require("logger")
 local util = require("util")
-local _ = require("gettext")
+local _ = require("kanki/i18n").translate
 
 -- Load our modules now, while PluginLoader has this plugin's dir at the front of package.path.
 local App = require("kanki/app")
