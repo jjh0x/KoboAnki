@@ -5,7 +5,7 @@ Shared UI helpers: consistent error display for KankiError values.
 local InfoMessage = require("ui/widget/infomessage")
 local Notification = require("ui/widget/notification")
 local UIManager = require("ui/uimanager")
-local _ = require("gettext")
+local _ = require("kanki/i18n").translate
 
 local UI = {}
 

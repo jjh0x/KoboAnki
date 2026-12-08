@@ -86,7 +86,7 @@ local WidgetContainer = require("ui/widget/container/widgetcontainer")
 local lfs = require("libs/libkoreader-lfs")
 local logger = require("logger")
 local time = require("ui/time")
-local _ = require("gettext")
+local _ = require("kanki/i18n").translate
 local T = require("ffi/util").template
 local Screen = Device.screen
 
@@ -99,18 +99,18 @@ local RATING_TINTS = {
     [3] = "#C8E6C9", -- Good
     [4] = "#C5DCF5", -- Easy
 }
-local DEFAULT_LABELS = { [1] = _("Again"), [2] = _("Hard"), [3] = _("Good"), [4] = _("Easy") }
+local DEFAULT_LABELS = { [1] = "Again", [2] = "Hard", [3] = "Good", [4] = "Easy" }
 
 -- Anki's card flags (POST /flag, card payload "flag"): saturated colours for the small marker in
 -- the top bar, lighter tints behind the black text of the "Flag card" buttons (colour screens).
 local FLAGS = {
-    [1] = { text = _("Red"), marker = "#E53935", tint = "#F28B82" },
-    [2] = { text = _("Orange"), marker = "#FB8C00", tint = "#FBBC66" },
-    [3] = { text = _("Green"), marker = "#43A047", tint = "#8FD694" },
-    [4] = { text = _("Blue"), marker = "#1E88E5", tint = "#8AB4F8" },
-    [5] = { text = _("Pink"), marker = "#EC407A", tint = "#F6A5C0" },
-    [6] = { text = _("Turquoise"), marker = "#00ACC1", tint = "#7FDBE6" },
-    [7] = { text = _("Purple"), marker = "#8E24AA", tint = "#C58AF9" },
+    [1] = { text = "Red", marker = "#E53935", tint = "#F28B82" },
+    [2] = { text = "Orange", marker = "#FB8C00", tint = "#FBBC66" },
+    [3] = { text = "Green", marker = "#43A047", tint = "#8FD694" },
+    [4] = { text = "Blue", marker = "#1E88E5", tint = "#8AB4F8" },
+    [5] = { text = "Pink", marker = "#EC407A", tint = "#F6A5C0" },
+    [6] = { text = "Turquoise", marker = "#00ACC1", tint = "#7FDBE6" },
+    [7] = { text = "Purple", marker = "#8E24AA", tint = "#C58AF9" },
 }
 
 -- Seconds on CLOCK_BOOTTIME, which keeps counting in standby (KOReader falls back to REALTIME on
@@ -659,8 +659,8 @@ function Reviewer:_ratingBar()
         local button = BigButton:new{
             width = w,
             height = self.bottom_h,
-            label = info.label or DEFAULT_LABELS[rating],
-            sublabel = info.interval or "",
+            label = _(info.label or DEFAULT_LABELS[rating]),
+            sublabel = require("kanki/i18n").interval(info.interval or ""),
             background = self:_tint(rating),
             callback = function()
                 self:rate(rating)
@@ -947,7 +947,7 @@ function Reviewer:undo()
         if self.pomodoro then self.pomodoro:addCards(-1) end
     end
     self:applyNext(res)
-    UI.notify(T(_("Undone: %1"), label))
+    UI.notify(T(_("Undone: %1"), _(label)))
 end
 
 function Reviewer:_hasCardImages()
@@ -1038,7 +1038,7 @@ function Reviewer:showFlagDialog()
     for flag = 1, 7 do
         local info = FLAGS[flag]
         table.insert(row, {
-            text = info.text,
+            text = _(info.text),
             background = colour and Blitbuffer.colorFromString(info.tint) or nil,
             checked_func = function() return current == flag end,
             callback = function() choose(flag) end,

@@ -22,7 +22,8 @@ local Sync = require("kanki/sync")
 local UI = require("kanki/uihelpers")
 local UIManager = require("ui/uimanager")
 local logger = require("logger")
-local _ = require("gettext")
+local I18n = require("kanki/i18n")
+local _ = I18n.translate
 local T = require("ffi/util").template
 local Screen = Device.screen
 
@@ -394,8 +395,39 @@ function App:onSettingsChanged()
     -- The reviewer reads settings when it opens; nothing to rebuild live.
 end
 
+function App:languageMenu()
+    local choices = {}
+    for i, option in ipairs(I18n.options()) do
+        local code = option.code
+        choices[i] = {
+            text = option.name,
+            checked_func = function() return I18n.preference() == code end,
+            check_callback_closes_menu = true,
+            callback = function(menu)
+                Settings:set("language", code)
+                -- Close the old translated menu stack. Reopening builds it in the new locale.
+                if menu then menu:closeMenu() end
+                if self.decklist then
+                    local button = self.decklist.header.sync_button
+                    button:setText(_("Sync"), button.width)
+                    if self.status then self.decklist:setStatus(statusLine(self.status)) end
+                    if self.decklist.decks then self.decklist:_rebuild(true) end
+                    UIManager:setDirty(self.decklist, "ui")
+                end
+                UI.notify(_("Language") .. " · " .. (code == "auto" and _("Follow KOReader") or option.name))
+            end,
+        }
+    end
+    return choices
+end
+
 function App:settingsMenuItems()
     return {
+        {
+            text = _("Language") == "Language" and "Language" or _("Language") .. " / Language",
+            sub_item_table = self:languageMenu(),
+            separator = true,
+        },
         {
             text_func = function()
                 return T(_("Card text size: %1"), Settings:get("font_size"))
@@ -568,19 +600,19 @@ function App:mainMenuTable()
         sorting_hint = "main", -- fallback if a user menu order hides our slot
         sub_item_table = {
             {
-                text = _("Decks"),
+                text_func = function() return _("Decks") end,
                 callback = function()
                     UIManager:nextTick(function() self:openDeckList() end)
                 end,
             },
             {
-                text = _("Today's stats"),
+                text_func = function() return _("Today's stats") end,
                 callback = function()
                     UIManager:nextTick(function() StatsView.show() end)
                 end,
             },
             {
-                text = _("Sync now"),
+                text_func = function() return _("Sync now") end,
                 callback = function() self:syncNow() end,
                 separator = true,
             },
@@ -594,8 +626,8 @@ function App:mainMenuTable()
                 end,
             },
             {
-                text = _("Settings"),
-                sub_item_table = self:settingsMenuItems(),
+                text_func = function() return _("Settings") end,
+                sub_item_table_func = function() return self:settingsMenuItems() end,
             },
         },
     }

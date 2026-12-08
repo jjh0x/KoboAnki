@@ -32,7 +32,7 @@ local UIManager = require("ui/uimanager")
 local VerticalGroup = require("ui/widget/verticalgroup")
 local VerticalSpan = require("ui/widget/verticalspan")
 local WidgetContainer = require("ui/widget/container/widgetcontainer")
-local _ = require("gettext")
+local _ = require("kanki/i18n").translate
 local Screen = Device.screen
 
 ---------------------------------------------------------------------------------------------------

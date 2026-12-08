@@ -42,7 +42,8 @@ local TextWidget = require("ui/widget/textwidget")
 local UIManager = require("ui/uimanager")
 local WidgetContainer = require("ui/widget/container/widgetcontainer")
 local logger = require("logger")
-local _ = require("gettext")
+local I18n = require("kanki/i18n")
+local _ = I18n.translate
 local T = require("ffi/util").template
 local Screen = Device.screen
 
@@ -249,9 +250,14 @@ local function clockText(t)
 end
 
 local function dateText(t)
-    local datetime = loadDatetime()
+    local day = os.date("*t", t)
+    local weekdays, months = I18n.calendar()
+    if weekdays and months then
+        return T(_("%1 %2 %3"), weekdays[day.wday], day.day, months[day.month])
+    end
+    local datetime = I18n.language() == "auto" and loadDatetime()
     local wday, month = os.date("%a", t), os.date("%B", t)
-    local day = tostring(tonumber(os.date("%d", t)))
+    local number = tostring(day.day)
     if datetime then
         wday = (datetime.shortDayOfWeekToLongTranslation or {})[wday] or os.date("%A", t)
         month = (datetime.longMonthTranslation or {})[month] or month
@@ -259,7 +265,7 @@ local function dateText(t)
         wday = os.date("%A", t)
     end
     -- @translators %1 weekday, %2 day of the month, %3 month name
-    return T(_("%1 %2 %3"), wday, day, month)
+    return T(_("%1 %2 %3"), wday, number, month)
 end
 
 --- "14:30" today, "Sat 22:10" within a week, "2026-10-20" before.
@@ -268,7 +274,11 @@ local function whenText(t, now)
     if os.date("%Y-%m-%d", t) == os.date("%Y-%m-%d", now) then
         return clockText(t)
     elseif now - t < 6 * 86400 then
-        local datetime = loadDatetime()
+        local datetime = I18n.language() == "auto" and loadDatetime()
+        local weekdays = I18n.calendar()
+        if weekdays then
+            return weekdays[os.date("*t", t).wday] .. " " .. clockText(t)
+        end
         local wday = os.date("%a", t)
         wday = datetime and (datetime.shortDayOfWeekTranslation or {})[wday] or wday
         return wday .. " " .. clockText(t)

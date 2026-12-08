@@ -32,7 +32,7 @@ local StatsView = require("kanki/statsview")
 local Tracking = require("kanki/tracking")
 local UIManager = require("ui/uimanager")
 local logger = require("logger")
-local _ = require("gettext")
+local _ = require("kanki/i18n").translate
 
 local SleepScreen = {
     MODE = "readingprogress",   -- KOReader mode whose widget comes from ui.statistics

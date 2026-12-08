@@ -30,7 +30,7 @@ local Settings = require("kanki/settings")
 local UI = require("kanki/uihelpers")
 local UIManager = require("ui/uimanager")
 local logger = require("logger")
-local _ = require("gettext")
+local _ = require("kanki/i18n").translate
 local T = require("ffi/util").template
 
 local Sync = {
